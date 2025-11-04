@@ -3,9 +3,10 @@ import numpy as np
 class AdvancedAnalyzer:
     """Fournit une analyse complète des matrices."""
 
-    def analyze(self, matrix):
-        if not matrix:
-            print("⚠️ Matrice vide.")
+    @staticmethod
+    def analyze(matrix):
+        if matrix is None or len(matrix) == 0:
+            print("⚠️ Matrice vide ou non chargée.")
             return
 
         try:
@@ -32,10 +33,13 @@ class AdvancedAnalyzer:
         if n_rows == n_cols:
             det = np.linalg.det(A)
             print(f"Déterminant : {det:.3f}")
-            if det != 0:
+            if abs(det) > 1e-12:
                 print("Matrice inversible ✔️")
             else:
                 print("Matrice singulière ❌")
         else:
             print("Matrice non carrée, déterminant non calculable.")
-        print("="*40)
+        print("=" * 40)
+import matplotlib.pyplot as plt
+
+

@@ -27,3 +27,10 @@ class ASCIIVisualizer:
         print(f"\n=== {title} ===")
         for val in vector:
             print(f"[ {self.format_number(val)} ]")
+class ASCIIVisualizer:
+    @staticmethod
+    def plot_convergence(errors, method_name):
+        print(f"\nConvergence du {method_name}:")
+        for i, err in enumerate(errors):
+            bar = "#" * int(err * 50)  # طول البار حسب الخطأ
+            print(f"Iteration {i+1}: {bar} ({err:.6f})")
